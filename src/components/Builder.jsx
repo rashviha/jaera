@@ -14,7 +14,7 @@ export default function Builder({project}){
  return <section id="builder" className="wrap">
   <div className="center"><p className="eyebrow">Modular pricing</p><h2>Build Your Project Package</h2><p>Start with the working codebase and add only what you need for submission.</p></div>
   <div className="cols">
-   <div><div className="item base"><b aria-hidden>&lt;/&gt;</b><span><b>Working Codebase</b><small>Complete runnable source code and README.</small></span><em className="badge">INCLUDED</em><b>{inr(BASE)}</b></div>
+   <div><div className="item base"><b aria-hidden>&lt;/&gt;</b><span><b>Working Codebase</b><small>Complete runnable source code and README.</small></span><em className="badge">INCLUDED</em><span className="base-price"><b>{inr(BASE)}</b><small>May differ for larger projects.</small></span></div>
    {ADDONS.map(a=><label className="item" key={a.id} title={a.desc}><input type="checkbox" checked={sel.includes(a.id)} onChange={()=>setSel(s=>s.includes(a.id)?s.filter(i=>i!==a.id):[...s,a.id])}/><span><b>{a.name}</b><small>{a.desc}</small></span><b>+{inr(a.price)}</b></label>)}</div>
    <aside className="summary" id="summary"><h3>Package Summary</h3><p>{project?project.title:'No project selected'}</p>
     <dl><div><dt>Working Codebase</dt><dd>{inr(BASE)}</dd></div>{items.map(a=><div key={a.id}><dt>{a.name}</dt><dd>{inr(a.price)}</dd></div>)}</dl>

@@ -2,6 +2,7 @@ import{useEffect,useState}from'react'
 import Catalog from'./components/Catalog'
 import Builder from'./components/Builder'
 import Modal from'./components/Modal'
+import WhatsAppContact from'./components/WhatsAppContact'
 const NAV=[['projects','Projects'],['builder','Build Package'],['how-it-works','How It Works'],['faq','FAQ']]
 const MAIL=import.meta.env.VITE_CONTACT_EMAIL
 const SOCIAL=[] // {name,url}
@@ -39,8 +40,9 @@ export default function App(){
  <section id="faq" className="wrap narrow"><h2>Frequently Asked Questions</h2>{FAQS.map(([q,a],i)=><div className={'faq'+(faq===i?' open':'')} key={q}><button aria-expanded={faq===i} onClick={()=>setFaq(faq===i?-1:i)}>{q}<span>+</span></button><div><p>{a}</p></div></div>)}</section>
  <section className="wrap center"><h2>Your Next Project Starts Here.</h2><p>Choose your project, build your package, and get ready to bring your ideas to life.</p><div className="row mid"><Btn to="projects">Explore Projects</Btn><Btn to="builder" ghost>Build Your Package</Btn></div></section>
  </main>
- <footer><div className="wrap"><div className="brand"><img src="/logo.png" alt=""/>Jaera</div><p>Draft-to-Deploy: project codebases for students, with only the extras you need.</p><nav>{links}</nav>
+ <footer><div className="wrap"><div className="brand"><img src="/logo.png" alt=""/>Jaera</div><div className="footer-row"><p>Draft-to-Deploy: project codebases for students, with only the extras you need.</p><nav>{links}</nav></div>
   <p>Contact: {MAIL?<a href={'mailto:'+MAIL}>{MAIL}</a>:'to be added'} {SOCIAL.map(s=><a key={s.url} href={s.url}>{s.name}</a>)}</p>
   {['Privacy Policy','Terms and Conditions'].map(t=><button className="link" key={t} onClick={()=>setLegal(t)}>{t}</button>)}<p>© {new Date().getFullYear()} Jaera</p></div></footer>
  {legal&&<Modal title={legal} close={()=>setLegal('')}><p>This document has not been published yet.</p></Modal>}
+ <WhatsAppContact/>
  </>}
