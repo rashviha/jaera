@@ -2,9 +2,7 @@ import{useEffect,useState}from'react'
 import Catalog from'./components/Catalog'
 import Builder from'./components/Builder'
 import Modal from'./components/Modal'
-import WhatsAppContact from'./components/WhatsAppContact'
 const NAV=[['projects','Projects'],['builder','Build Package'],['how-it-works','How It Works'],['faq','FAQ']]
-const ASSET_BASE=import.meta.env.BASE_URL
 const MAIL=import.meta.env.VITE_CONTACT_EMAIL
 const SOCIAL=[] // {name,url}
 const FAQS=[
@@ -24,7 +22,7 @@ export default function App(){
  const choose=p=>{setProject(p);go('builder')}
  const links=NAV.map(([id,n])=><a key={id} href={'#'+id} className={active===id?'on':''} onClick={()=>setMenu(false)}>{n}</a>)
  return <>
- <header><div className="wrap bar"><a href="#top" className="brand"><img src={`${ASSET_BASE}logo.png`} alt=""/>Jaera</a>
+ <header><div className="wrap bar"><a href="#top" className="brand"><img src={import.meta.env.BASE_URL+"logo.png"} alt=""/>Jaera</a>
   <button className="burger" aria-label="Menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>☰</button>
   <nav className={menu?'open':''}>{links}<Btn to="builder">Get Started</Btn></nav></div></header>
  <main id="top">
@@ -32,7 +30,7 @@ export default function App(){
   <div className="enter"><span className="pill">DRAFT-TO-DEPLOY • D2D</span><h1>Ship Your Final-Year Project.</h1><p>Working codebases starting at ₹2,500. Add only the PPT, report, setup guide, or viva prep you need.</p>
    <div className="row"><Btn to="builder">Customize Package</Btn><Btn to="projects" ghost>Browse Projects</Btn></div>
    <ul className="facts"><li>₹2,500 Base</li><li>Working Code</li><li>Modular Add-Ons</li></ul></div>
-  <div className="frame"><img src={`${ASSET_BASE}mascot.png`} alt="Two cumin seed student mascots with a laptop and headset"/><span className="float a">Codebase Ready</span><span className="float b">Viva Prep Optional</span></div></div>
+  <div className="frame"><img src={import.meta.env.BASE_URL+"mascot.png"} alt="Two cumin seed student mascots with a laptop and headset"/><span className="float a">Codebase Ready</span><span className="float b">Viva Prep Optional</span></div></div>
   <div className="tools cats">Popular Categories:{[['Web Apps','Web'],['AI & ML','AI & ML'],['IoT & Systems','IoT']].map(([n,c])=><button className="chip" key={c} onClick={()=>{setCat(c);go('projects')}}>{n}</button>)}</div></section>
  <Catalog cat={cat} setCat={setCat} choose={choose}/>
  <Builder project={project}/>
@@ -41,9 +39,8 @@ export default function App(){
  <section id="faq" className="wrap narrow"><h2>Frequently Asked Questions</h2>{FAQS.map(([q,a],i)=><div className={'faq'+(faq===i?' open':'')} key={q}><button aria-expanded={faq===i} onClick={()=>setFaq(faq===i?-1:i)}>{q}<span>+</span></button><div><p>{a}</p></div></div>)}</section>
  <section className="wrap center"><h2>Your Next Project Starts Here.</h2><p>Choose your project, build your package, and get ready to bring your ideas to life.</p><div className="row mid"><Btn to="projects">Explore Projects</Btn><Btn to="builder" ghost>Build Your Package</Btn></div></section>
  </main>
- <footer><div className="wrap"><div className="brand"><img src={`${ASSET_BASE}logo.png`} alt=""/>Jaera</div><div className="footer-row"><p>Draft-to-Deploy: project codebases for students, with only the extras you need.</p><nav>{links}</nav></div>
+ <footer><div className="wrap"><div className="brand"><img src={import.meta.env.BASE_URL+"logo.png"} alt=""/>Jaera</div><p>Draft-to-Deploy: project codebases for students, with only the extras you need.</p><nav>{links}</nav>
   <p>Contact: {MAIL?<a href={'mailto:'+MAIL}>{MAIL}</a>:'to be added'} {SOCIAL.map(s=><a key={s.url} href={s.url}>{s.name}</a>)}</p>
   {['Privacy Policy','Terms and Conditions'].map(t=><button className="link" key={t} onClick={()=>setLegal(t)}>{t}</button>)}<p>© {new Date().getFullYear()} Jaera</p></div></footer>
  {legal&&<Modal title={legal} close={()=>setLegal('')}><p>This document has not been published yet.</p></Modal>}
- <WhatsAppContact/>
  </>}
