@@ -1,10 +1,10 @@
 :root {
-    --bg-canvas: #FAF6F1;
-    --bg-soft: #DFD7CE;
-    --bg-sand: #E5C8A3;
-    --accent-amber: #B56E18;
-    --text-olive: #7D6445;
-    --text-espresso: #4A3525
+    --bg-canvas: #F7F8F5;
+    --bg-soft: #E3E7DF;
+    --bg-sand: #F1DDC0;
+    --accent-amber: #A6530F;
+    --text-olive: #60675D;
+    --text-espresso: #252A24
 }
 
 * {
@@ -34,16 +34,18 @@ h3 {
 
 h1 {
     font-size: clamp(36px, 5vw, 56px);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.1
 }
 
 h2 {
-    font-size: clamp(28px, 3.5vw, 36px)
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 600
 }
 
 h3 {
-    font-size: 18px
+    font-size: 18px;
+    font-weight: 600
 }
 
 a {
@@ -66,7 +68,7 @@ p {
 .wrap {
     max-width: 1248px;
     margin: auto;
-    padding: 72px 24px
+    padding: 64px 24px
 }
 
 .narrow {
@@ -78,7 +80,6 @@ p {
 }
 
 #projects,
-#builder,
 #faq,
 #how-it-works .wrap {
     padding-block: 96px
@@ -103,7 +104,7 @@ header {
     display: flex;
     gap: 8px;
     align-items: center;
-    font: 700 22px 'Plus Jakarta Sans';
+    font: 600 22px 'Plus Jakarta Sans';
     color: var(--text-espresso)
 }
 
@@ -169,7 +170,6 @@ button {
 }
 
 .btn:hover {
-    transform: translateY(-2px);
     filter: brightness(.92)
 }
 
@@ -187,14 +187,8 @@ button {
 .cols {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    gap: 48px;
+    gap: 40px;
     align-items: center
-}
-
-#builder .cols {
-    grid-template-columns: 1.7fr 1fr;
-    align-items: start;
-    margin-top: 32px
 }
 
 .row,
@@ -232,9 +226,7 @@ button {
 
 .frame {
     position: relative;
-    border: 1px solid var(--bg-soft);
-    border-radius: 16px;
-    padding: 56px 24px;
+    padding: 0;
     text-align: center;
     overflow: hidden
 }
@@ -242,34 +234,7 @@ button {
 .frame img {
     mix-blend-mode: multiply;
     width: 100%;
-    max-width: 440px
-}
-
-.float {
-    position: absolute;
-    background: #fff;
-    border-radius: 20px;
-    padding: 6px 16px;
-    font-size: 14px;
-    box-shadow: 0 3px 10px #4a352518;
-    animation: float 5s ease-in-out infinite
-}
-
-.a {
-    top: 20px;
-    left: 20px
-}
-
-.b {
-    bottom: 20px;
-    right: 20px;
-    animation-delay: -2s
-}
-
-@keyframes float {
-    50% {
-        transform: translateY(-7px)
-    }
+    max-width: 500px
 }
 
 @keyframes rise {
@@ -283,12 +248,8 @@ button {
     animation: rise .6s
 }
 
-section.in>* {
-    animation: rise .5s
-}
-
 .cats {
-    margin-top: 56px;
+    margin-top: 32px;
     border-top: 1px solid var(--bg-soft);
     padding-top: 24px
 }
@@ -306,14 +267,8 @@ section.in>* {
 
 .eyebrow {
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .08em;
+    font-weight: 600;
     color: var(--accent-amber)
-}
-
-#builder .eyebrow {
-    font-size: 14px
 }
 
 input:not([type=checkbox]) {
@@ -339,130 +294,8 @@ input:not([type=checkbox]) {
     margin-top: 32px
 }
 
-.idea-addon {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--bg-soft);
-    color: var(--text-espresso);
-    cursor: pointer
-}
-
-.idea-addon input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--accent-amber)
-}
-
-.idea-addon span {
-    flex: 1
-}
-
-.idea-addon small {
-    display: block;
-    color: var(--text-olive)
-}
-
 .four {
     grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr))
-}
-
-.card {
-    border: 1px solid var(--bg-soft);
-    border-radius: 14px;
-    padding: 16px
-}
-
-.lift {
-    transition: transform .2s, box-shadow .2s
-}
-
-.lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px #4a352514
-}
-
-.thumb {
-    background: var(--bg-sand);
-    border-radius: 10px;
-    height: 150px;
-    position: relative;
-    display: grid;
-    place-items: center;
-    font-size: 48px;
-    color: var(--text-espresso);
-    margin-bottom: 14px
-}
-
-.thumb .badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: var(--accent-amber);
-    color: #fff
-}
-
-.tag {
-    border: 1px solid var(--bg-soft);
-    border-radius: 6px;
-    padding: 2px 8px;
-    margin-right: 8px;
-    font-size: 13px
-}
-
-.card .row {
-    margin-top: 8px
-}
-
-.item {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    border: 1px solid var(--bg-soft);
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-bottom: 12px;
-    color: var(--text-espresso)
-}
-
-label.item {
-    cursor: pointer
-}
-
-.item span {
-    flex: 1
-}
-
-.item small {
-    display: block;
-    color: var(--text-olive)
-}
-
-.item .badge {
-    margin: 0;
-    background: var(--accent-amber);
-    color: #fff;
-    font-style: normal
-}
-
-.base {
-    background: var(--bg-sand);
-    border-left: 4px solid var(--accent-amber)
-}
-
-.base small {
-    color: var(--text-espresso) !important
-}
-
-.base-price {
-    flex: 0 0 auto !important;
-    text-align: right
-}
-
-.base-price small {
-    font-size: 11px;
-    line-height: 1.2
 }
 
 input[type=checkbox] {
@@ -483,6 +316,10 @@ input:checked {
     color: var(--bg-canvas);
     border-radius: 16px;
     padding: 24px
+}
+
+.mobile-price {
+    display: none
 }
 
 .summary h3 {
@@ -514,18 +351,13 @@ input:checked {
     margin-right: 16px
 }
 
-.summary .link {
-    width: 100%;
-    margin: 8px 0 0
-}
-
 .link:disabled {
     opacity: .5;
     cursor: default
 }
 
 .band {
-    background: var(--bg-soft)
+    background: #E9EEE6
 }
 
 .steps {
@@ -543,7 +375,7 @@ input:checked {
 }
 
 .steps b {
-    font: 800 40px 'Plus Jakarta Sans';
+    font: 600 40px 'Plus Jakarta Sans';
     color: var(--accent-amber)
 }
 
@@ -700,7 +532,6 @@ form {
 }
 
 .wa-fab:hover {
-    transform: translateY(-2px);
     filter: brightness(.92)
 }
 
@@ -771,7 +602,7 @@ form {
 .wa-option h4 {
     margin-bottom: 10px;
     color: var(--text-espresso);
-    font: 700 16px 'Plus Jakarta Sans'
+    font: 600 16px 'Plus Jakarta Sans'
 }
 
 .wa-action {
@@ -812,37 +643,50 @@ form {
 }
 
 @media(max-width:767px) {
+    .bar.wrap {
+        padding-block: 12px
+    }
+
+    .bar .brand img {
+        height: 52px
+    }
+
     .wrap {
-        padding-block: 48px
+        padding-block: 36px
     }
 
     #projects,
-    #builder,
     #faq,
     #how-it-works .wrap {
-        padding-block: 64px
+        padding-block: 56px
     }
 
     .cols,
-    #builder .cols,
     .steps {
         grid-template-columns: minmax(0, 1fr)
     }
 
-    .item.base {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) max-content;
-        column-gap: 12px;
-        row-gap: 8px
+    .hero .cols {
+        gap: 24px
     }
 
-    .item.base>span:first-of-type {
-        min-width: 0
+    .frame {
+        padding: 12px
     }
 
-    .item.base .base-price {
-        grid-column: 2 / -1;
-        text-align: left
+    .frame img {
+        max-height: 256px;
+        object-fit: contain
+    }
+
+    .hero .row .btn {
+        padding-inline: 12px
+    }
+
+    .facts {
+        gap: 12px;
+        margin-top: 16px;
+        font-size: 12px
     }
 
     .faq.open span {
@@ -851,10 +695,6 @@ form {
 
     .steps li+li:before {
         display: none
-    }
-
-    .summary {
-        position: static
     }
 
     .tools input {
@@ -889,9 +729,3 @@ form {
     }
 }
 
-@media(max-width:280px) {
-    .item:not(.base) {
-        gap: 12px;
-        padding-inline: 12px
-    }
-}
