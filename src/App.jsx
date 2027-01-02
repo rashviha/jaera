@@ -1,7 +1,6 @@
 import{useEffect,useState}from'react'
 import Catalog from'./components/Catalog'
 import Modal from'./components/Modal'
-import IdeaContactPopup from'./components/IdeaContactPopup'
 import WhatsAppContact from'./components/WhatsAppContact'
 import{BookOpen,Code2,Headset,Presentation}from'lucide-react'
 const NAV=[['projects','Projects'],['how-it-works','How It Works'],['faq','FAQ']]
@@ -14,6 +13,27 @@ const FAQS=[
  ['Can I ask for help with setup or viva preparation?','Contact us with what you need, and we will discuss the available support.'],
  ['Can I request project customisation?','Yes. Contact us with your requirements so we can discuss scope and availability.'],
  ['How do I contact Jaera?',MAIL?`Email ${MAIL}.`:'Contact details will be published soon.']]
+const LEGAL_CONTENT={
+ 'Privacy Policy':[
+  ['Who we are','Jaera D2D ("Jaera", "we", or "us") provides information about student project codebases and related support. For privacy questions, contact us at '+MAIL+'.'],
+  ['Information this website handles','This website has no account registration, contact form, or online checkout. It does not send your project inquiry to Jaera in the background. The site does not use analytics or advertising trackers. Our hosting provider may process basic technical request data to deliver and secure the website under its own policies.'],
+  ['When you contact us','If you choose an email or WhatsApp link, your device opens that service. Links may include a prefilled message, but it is not sent until you choose to send it. Information you send, such as your name, contact details, and project requirements, is then handled by Jaera and the selected service provider.'],
+  ['How we use inquiries','We use messages to respond, discuss project scope and pricing, and provide requested services. We do not sell inquiry details. We limit access to people who need the information to respond or deliver an agreed service.'],
+  ['Third-party services','Email and WhatsApp are operated by third parties. Their own privacy terms govern information held by them. This website does not control their processing or retention.'],
+  ['Retention and your choices','We keep inquiry information only as long as reasonably needed to respond, provide an agreed service, or meet legal obligations. You may ask us to correct or delete information we hold by emailing '+MAIL+'. Copies held by email or messaging providers are subject to their own policies.'],
+  ['Security and updates','We take reasonable care with information sent directly to Jaera, but email and messaging are not guaranteed to be fully secure. Do not send passwords, payment-card details, or other sensitive credentials. We may update this notice when the website or our practices change.']
+ ],
+ 'Terms and Conditions':[
+  ['Using this website','By using this website, you agree to these terms. The site describes Jaera D2D project examples and support options. If you do not agree, do not use the site.'],
+  ['Examples and pricing','Featured projects are examples and are not represented as available for direct purchase. Similar projects and custom ideas require a separate discussion. "Starting from ₹2.5k" is indicative, not a quotation. Scope, availability, deliverables, final price, and timing must be confirmed with Jaera in writing before any payment or work begins.'],
+  ['Inquiries and orders','Sending an email or WhatsApp inquiry does not create an order, reserve availability, or require payment. Any project-specific agreement, including payment, delivery, permitted use, cancellations, and refunds, will be provided and accepted separately before the project begins.'],
+  ['Academic use','You are responsible for following your institution’s rules and accurately representing your own work and any assistance received. Project materials should be used for learning, reference, or other purposes permitted by your institution.'],
+  ['Acceptable use','Do not use this website or request services for unlawful purposes, to infringe another person’s rights, or to distribute harmful content. Do not attempt to disrupt or gain unauthorized access to the website.'],
+  ['Third-party services','Contact links open WhatsApp or your email application. Those services are governed by their own terms and policies, and Jaera is not responsible for their availability or operation.'],
+  ['Website information and changes','We make reasonable efforts to keep website information useful and current, but project examples and indicative prices may change. These terms may be updated by publishing a revised version here.'],
+  ['Contact','Questions about these terms: '+MAIL+' or +91 76049 29142 / +91 99625 56041.']
+ ]
+}
 const Btn=({to,ghost,children})=><a className={'btn'+(ghost?' ghost':'')} href={'#'+to}>{children}</a>
 export default function App(){
  const[menu,setMenu]=useState(false),[active,setActive]=useState(''),[cat,setCat]=useState('All'),[faq,setFaq]=useState(0),[legal,setLegal]=useState('')
@@ -39,7 +59,6 @@ export default function App(){
  <footer id="contact"><div className="wrap"><div className="brand"><img src={import.meta.env.BASE_URL+"logo.png"} alt=""/>Jaera</div><div className="footer-row"><p>Draft-to-Deploy: project codebases for students, with only the extras you need.</p><nav>{links}</nav></div>
   <p>Contact:<br/><a href={'mailto:'+MAIL}>{MAIL}</a><br/><a href="tel:+917604929142">+91 76049 29142</a><br/><a href="tel:+919962556041">+91 99625 56041</a> {SOCIAL.map(s=><a key={s.url} href={s.url}>{s.name}</a>)}</p>
   {['Privacy Policy','Terms and Conditions'].map(t=><button className="link" key={t} onClick={()=>setLegal(t)}>{t}</button>)}<p>© {new Date().getFullYear()} Jaera</p></div></footer>
- {legal&&<Modal title={legal} close={()=>setLegal('')}><p>This document has not been published yet.</p></Modal>}
- <IdeaContactPopup email={MAIL}/>
+ {legal&&<Modal title={legal} close={()=>setLegal('')}><div className="legal-copy"><p className="legal-updated">Last updated {new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p>{LEGAL_CONTENT[legal].map(([heading,body])=><div className="legal-section" key={heading}><h4>{heading}</h4><p>{body}</p></div>)}</div></Modal>}
  <WhatsAppContact/>
  </>}

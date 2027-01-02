@@ -1,9 +1,9 @@
 :root {
-    --bg-canvas: #F7F8F5;
-    --bg-soft: #E3E7DF;
+    --bg-canvas: #f8f7f5;
+    --bg-soft: #e7e5df;
     --bg-sand: #F1DDC0;
     --accent-amber: #A6530F;
-    --text-olive: #60675D;
+    --text-olive: #67655d;
     --text-espresso: #252A24
 }
 
@@ -381,7 +381,7 @@ input:checked {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 0;
-    border-bottom: 1px solid #faf6f133
+    border-bottom: 1px solid #F7F2E8
 }
 
 .total strong {
@@ -406,7 +406,7 @@ input:checked {
 }
 
 .band {
-    background: #E9EEE6
+    background: #DFD7CE
 }
 
 .steps {
@@ -476,7 +476,7 @@ input:checked {
 }
 
 footer {
-    background: var(--text-espresso);
+    background: #292726;
     color: var(--bg-canvas)
 }
 
@@ -541,6 +541,33 @@ dialog::backdrop {
 
 .sheet {
     padding: 28px
+}
+
+.legal-copy {
+    display: grid;
+    gap: 16px
+}
+
+.legal-updated {
+    margin: 0;
+    font-size: 13px
+}
+
+.legal-section {
+    padding-top: 12px;
+    border-top: 1px solid var(--bg-soft)
+}
+
+.legal-section h4 {
+    margin-bottom: 6px;
+    color: var(--text-espresso);
+    font: 600 16px 'Plus Jakarta Sans'
+}
+
+.legal-section p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55
 }
 
 .x {
