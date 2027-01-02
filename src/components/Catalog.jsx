@@ -1,14 +1,13 @@
 import{useState}from'react'
 import{PROJECTS,IS_SAMPLE}from'../data/projects'
 import{BASE,inr}from'../data/pricing'
-import{WHATSAPP_CONTACTS}from'../config/whatsapp'
 import Modal from'./Modal'
 import{BrainCircuit,Code2,Cpu,Lightbulb}from'lucide-react'
 const art={Web:Code2,['AI & ML']:BrainCircuit,IoT:Cpu}
 export default function Catalog({cat,setCat,email}){
  const[q,setQ]=useState(''),[view,setView]=useState(null),[ideaMode,setIdeaMode]=useState('')
  const list=PROJECTS.filter(p=>(cat==='All'||p.cat===cat)&&[p.title,p.desc,p.cat,...p.tech].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
- const contactOptions=message=><div className="row contact-options">{WHATSAPP_CONTACTS.map(contact=><a className="btn" key={contact.id} href={`https://wa.me/${contact.number}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">WhatsApp {contact.name}<small>+91 {contact.number.slice(2,7)} {contact.number.slice(7)}</small></a>)}<a className="btn ghost" href={`mailto:${email}?subject=${encodeURIComponent('Project enquiry for Jaera')}&body=${encodeURIComponent(message)}`}>Email Jaera</a></div>
+ const emailContact=message=><div className="row"><a className="btn" href={`mailto:${email}?subject=${encodeURIComponent('Project enquiry for Jaera')}&body=${encodeURIComponent(message)}`}>Email Jaera</a></div>
  return <section id="projects" className="wrap">
   <p className="eyebrow">Explore codebases</p><h2>Featured Student Projects</h2>
     {IS_SAMPLE&&<p>Project examples to help you shape an idea. Message us to discuss a similar build.</p>}
@@ -35,6 +34,6 @@ export default function Catalog({cat,setCat,email}){
   </Modal>}
   {ideaMode&&<Modal title="Have your own project idea?" close={()=>setIdeaMode('')}>
    <p>Tell us what you want to build. We can discuss the scope, technology, and pricing with you.</p>
-   {contactOptions('Hey! I got an idea. Do you have time to discuss?')}
+  {emailContact('Hey! I got an idea. Do you have time to discuss?')}
   </Modal>}
  </section>}
