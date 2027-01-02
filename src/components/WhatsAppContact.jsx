@@ -12,7 +12,7 @@ export default function WhatsAppContact(){
  return <div className="wa-contact">
   <div id="wa-contact-panel" className={'wa-panel'+(open?' open':'')} role="dialog" aria-labelledby="wa-contact-title" aria-hidden={!open}>
    <button className="wa-close" aria-label="Close contacts" onClick={()=>setOpen(false)}>×</button>
-   <h3 id="wa-contact-title">Chat with Jaera 👋</h3>
+    <h3 id="wa-contact-title">Chat with Jaera</h3>
    <p>Have a question? Choose the right contact below.</p>
    {WHATSAPP_CONTACTS.map(contact=><div className="wa-option" key={contact.id}>
     <h4>{contact.name}</h4>

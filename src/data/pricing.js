@@ -1,4 +1,4 @@
-// Add-on prices are from the PDF mockup: confirm before launch
+// PDF mockup prices are estimates; confirm final amounts before launch.
 export const BASE = 2500
 export const ADDONS = [
  ['ppt','PPT Presentation Deck','Editable slide deck for college reviews.',500],
