@@ -2,13 +2,14 @@ import{useState}from'react'
 import{BASE,ADDONS,inr}from'../data/pricing'
 import Modal from'./Modal'
 const WA=import.meta.env.VITE_WHATSAPP_NUMBER
-export default function Builder({project}){
+export default function Builder({project,email}){
  const[sel,setSel]=useState([]),[open,setOpen]=useState(false),[msg,setMsg]=useState('')
  const items=ADDONS.filter(a=>sel.includes(a.id))
  const total=BASE+items.reduce((s,a)=>s+a.price,0)
  const send=e=>{e.preventDefault()
   const d=new FormData(e.target)
   const order=['Jaera order request',`Name: ${d.get('name')}`,`Contact: ${d.get('contact')}`,`Project: ${project.title} (${project.id})`,`Working Codebase: ${inr(BASE)}`,...items.map(a=>`${a.name}: ${inr(a.price)}`),`Total: ${inr(total)}`].join('\n')
+  if(e.nativeEvent.submitter.value==='email'){window.location.href=`mailto:${email}?subject=${encodeURIComponent('Jaera checkout request')}&body=${encodeURIComponent(order)}`;return}
   if(WA){window.open(`https://wa.me/${WA}?text=${encodeURIComponent(order)}`,'_blank','noopener');setMsg('Press send in WhatsApp to submit your request. No payment has been taken.')}
   else setMsg('Ordering is not set up yet, so nothing was sent. Copy your summary:\n\n'+order)}
  return <section id="builder" className="wrap">
@@ -23,6 +24,6 @@ export default function Builder({project}){
     <button className="link" onClick={()=>setSel([])} disabled={!sel.length}>Clear Optional Add-ons</button></aside>
   </div>
   {open&&<Modal title="Checkout request" close={()=>setOpen(false)}><p>{project.title}: {inr(total)}</p><ul><li>Working Codebase {inr(BASE)}</li>{items.map(a=><li key={a.id}>{a.name} {inr(a.price)}</li>)}</ul>
-   <form onSubmit={send}><input name="name" required placeholder="Your name" aria-label="Your name"/><input name="contact" required placeholder="Phone or email" aria-label="Phone or email"/><button className="btn">{WA?'Send on WhatsApp':'Prepare summary'}</button></form>
+  <form onSubmit={send}><input name="name" required placeholder="Your name" aria-label="Your name"/><input name="contact" required placeholder="Phone or email" aria-label="Phone or email"/><button className="btn" value="whatsapp">{WA?'Send on WhatsApp':'Prepare summary'}</button><button className="btn ghost" value="email">Email Jaera</button></form>
    <p className="msg" role="status">{msg}</p></Modal>}
  </section>}
