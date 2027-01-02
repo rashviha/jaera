@@ -1,6 +1,7 @@
 import{useEffect,useState}from'react'
 import Catalog from'./components/Catalog'
 import Modal from'./components/Modal'
+import IdeaContactPopup from'./components/IdeaContactPopup'
 import WhatsAppContact from'./components/WhatsAppContact'
 import{BookOpen,Code2,Headset,Presentation}from'lucide-react'
 const NAV=[['projects','Projects'],['how-it-works','How It Works'],['faq','FAQ']]
@@ -24,7 +25,7 @@ export default function App(){
     <nav className={menu?'open':''}>{links}<Btn to="contact">Contact Us</Btn></nav></div></header>
  <main id="top">
  <section className="wrap hero"><div className="cols">
-    <div className="enter"><p className="eyebrow">Jaera · student projects</p><h1>Working code for your semester project</h1><p>Projects start from ₹2.5k. Explore the featured projects below or contact us to discuss an idea of your own.</p>
+    <div className="enter"><p className="eyebrow">Jaera · student projects</p><h1>Working code for your dream project</h1><p>Projects start from ₹2.5k. Explore the featured projects below or contact us to discuss an idea of your own.</p>
      <div className="row"><Btn to="projects">Explore projects</Btn><Btn to="contact" ghost>Contact us to learn more</Btn></div>
      <ul className="facts"><li>From ₹2.5k</li><li>Complete source code</li><li>Project support</li></ul></div>
   <div className="frame"><img src={import.meta.env.BASE_URL+"mascot.png"} alt="Two student mascots in seed costumes with a laptop"/></div></div>
@@ -39,5 +40,6 @@ export default function App(){
   <p>Contact:<br/><a href={'mailto:'+MAIL}>{MAIL}</a><br/><a href="tel:+917604929142">+91 76049 29142</a><br/><a href="tel:+919962556041">+91 99625 56041</a> {SOCIAL.map(s=><a key={s.url} href={s.url}>{s.name}</a>)}</p>
   {['Privacy Policy','Terms and Conditions'].map(t=><button className="link" key={t} onClick={()=>setLegal(t)}>{t}</button>)}<p>© {new Date().getFullYear()} Jaera</p></div></footer>
  {legal&&<Modal title={legal} close={()=>setLegal('')}><p>This document has not been published yet.</p></Modal>}
+ <IdeaContactPopup email={MAIL}/>
  <WhatsAppContact/>
  </>}
