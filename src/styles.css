@@ -335,6 +335,35 @@ input:not([type=checkbox]) {
     margin-top: 24px
 }
 
+.idea-grid {
+    margin-top: 32px
+}
+
+.idea-addon {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bg-soft);
+    color: var(--text-espresso);
+    cursor: pointer
+}
+
+.idea-addon input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-amber)
+}
+
+.idea-addon span {
+    flex: 1
+}
+
+.idea-addon small {
+    display: block;
+    color: var(--text-olive)
+}
+
 .four {
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))
 }
